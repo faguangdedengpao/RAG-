@@ -125,7 +125,7 @@ KB_DATA_DIR=./kb-data HF_CACHE_DIR=~/.cache/huggingface docker compose up -d
 | 不可答题正确拒答 | 75.0% |
 | 端到端 P50 / P95 | 3818ms / 7441ms |
 
-### 怎么读这张表（也是面试要讲的）
+### 怎么读这张表
 
 1. **混合检索是收益最大的单项**：Recall@1 +12.4pp、证据命中 +12.5pp，这是「纯向量对中文专名/数字不敏感」的直接修复。
 2. **重排改善的是排序，不是召回**：Recall@5 早已 100%，但 Recall@1 再 +12.6pp、MRR 0.893→0.969——
@@ -181,7 +181,7 @@ KB_DATA_DIR=./kb-data HF_CACHE_DIR=~/.cache/huggingface docker compose up -d
 - **Docker**：单进程镜像 + compose（Ollama 作为独立服务），健康检查带 180s 启动宽限
 - **一键脚本**：`scripts/start_rag.ps1` / `run_eval.ps1` / `run_tests.ps1` / `init_kb.py`
 
-## 七、踩过的坑（都是真踩过的）
+## 七、踩过的坑
 
 1. **Milvus Lite 不支持中文路径**：faiss 用 ANSI 路径打开 `.idx`，路径里带中文（如 `D:\我的资料\...`）会直接失败。
 2. **Milvus Lite 独占锁**：同一时刻只能一个进程打开 `kb.db`，所以做成单服务、其余调用方走 HTTP。
