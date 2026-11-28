@@ -1,0 +1,8 @@
+# 运行时依赖（版本与本机已验证环境一致）
+# 说明：本机完全离线，这些包是之前装好的；Docker 构建需要一次联网。
+fastapi==0.133.1
+uvicorn==0.41.0
+pymilvus==3.0.2
+milvus-lite==3.2.1
+sentence-transformers==6.1.0
+torch==2.14.0

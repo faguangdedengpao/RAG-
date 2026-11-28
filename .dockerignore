@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.git/
+logs/
+eval/report.json
+eval/_validate*
+kb-data/
+data/
+import/
+settings.json
+*.db
+*.db-shm
+*.db-wal
+node_modules/

@@ -1,0 +1,11 @@
+# 统一换行，避免 Windows 提交后 diff 爆炸
+* text=auto eol=lf
+
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+
+# 二进制
+*.png binary
+*.jpg binary
+*.pdf binary
+*.db binary

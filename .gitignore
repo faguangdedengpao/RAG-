@@ -1,0 +1,48 @@
+# ---- 个人部署脚本 / 本地资料（不通用，不进公开仓库）----
+scripts/sync_to_hermes.ps1
+docs/resume_bullets.md
+kb_api.py
+diag_hits.py
+dump_office.py
+check_static.py
+plugin/
+启动知识库Web.bat
+
+# ---- 运行时生成物：不进版本库 ----
+kb-data/
+kb.db/
+kb.db-shm
+kg.db
+logs/
+settings.json
+*.log
+*.jsonl
+
+# 评测产物（聚合报告 REPORT.md 会提交，逐条明细太大且含原文片段）
+eval/report.json
+eval/graph_ablation.json
+eval/_validate.txt
+
+# 导入源（本地私有资料，避免误提交）
+import/
+data/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# ---- 编辑器/系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 模型权重（体积巨大，靠下载） ----
+models/
+*.bin
+*.safetensors

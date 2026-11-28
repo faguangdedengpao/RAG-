@@ -1,0 +1,381 @@
+{
+  "version": 1,
+  "corpus": "30 篇中文技术文档",
+  "items": [
+    {
+      "id": "q01",
+      "question": "RAG 到底是怎么工作的？为什么用了它模型就能答出知识库里的内容？",
+      "answerable": true,
+      "type": "single_hop",
+      "gold_source": "01-rag-基础.md",
+      "gold_keywords": ["检索增强生成", "拼进提示词"],
+      "reference_answer": "先把问题相关片段从知识库检索出来，拼进提示词，再让大模型只依据片段生成答案。",
+      "notes": "容易只答「检索+生成」而漏掉「片段拼进提示词」这个关键动作。"
+    },
+    {
+      "id": "q02",
+      "question": "同样一批文本向量，用内积、余弦和欧氏距离算相似度有什么区别？文本检索该选哪个？",
+      "answerable": true,
+      "type": "multi_hop",
+      "gold_source": "02-embedding-向量化.md",
+      "gold_keywords": ["余弦相似度（COSINE）", "欧氏距离（L2）", "归一化"],
+      "reference_answer": "内积看方向也看模长，余弦只看方向、对长度不敏感，L2 越小越相似；文本检索一般用 COSINE，入库前先归一化。",
+      "notes": "三种度量在同一段里对比，容易把 L2 也说成「越大越相似」。"
+    },
+    {
+      "id": "q03",
+      "question": "本地电脑资源有限，中文 embedding 有哪个体积小、维度也不高的模型可以推荐？",
+      "answerable": true,
+      "type": "proper_noun",
+      "gold_source": "02-embedding-向量化.md",
+      "gold_keywords": ["bge-small-zh-v1.5", "90MB", "512 维"],
+      "reference_answer": "BAAI/bge-small-zh-v1.5，约 90MB，输出 512 维向量，消费级电脑可秒级批量编码。",
+      "notes": "base 版约 400MB、large 版约 1.3GB，容易记混体积和维度。"
+    },
+    {
+      "id": "q04",
+      "question": "用 pymilvus 直接调 search 却报 Collection is in state released，应该怎么处理？",
+      "answerable": true,
+      "type": "single_hop",
+      "gold_source": "03-milvus-向量库.md",
+      "gold_keywords": ["load_collection", "released"],
+      "reference_answer": "集合没加载到内存，search 之前先调用 load_collection 把集合 load 进内存即可。",
+      "notes": "开发中最常见的报错，答案是要先 load 而不是重建集合。"
+    },
+    {
+      "id": "q05",
+      "question": "Ollama 装好之后，别的程序要接它的接口，默认该连哪个地址和端口？",
+      "answerable": true,
+      "type": "numeric",
+      "gold_source": "04-ollama-本地大模型.md",
+      "gold_keywords": ["11434", "localhost:11434"],
+      "reference_answer": "默认监听 localhost:11434，OpenAI 兼容端点地址是 http://localhost:11434/v1。"
+    },
+    {
+      "id": "q06",
+      "question": "把本地模型接进 Hermes 时，模型上下文长度不够会怎样？至少要配到多少？",
+      "answerable": true,
+      "type": "numeric",
+      "gold_source": "05-hermes-agent-配置.md",
+      "gold_keywords": ["64000", "65536"],
+      "reference_answer": "上下文小于 64000 的模型会被拒绝启动；需同时配置 ollama_num_ctx 和 context_length，例如 65536。",
+      "notes": "两个数字都要答：64000 是门槛，65536 是推荐配置值。"
+    },
+    {
+      "id": "q07",
+      "question": "Windows 上用 venv 建好虚拟环境后怎么激活？那个目录里都放了些什么？",
+      "answerable": true,
+      "type": "single_hop",
+      "gold_source": "06-python-venv-环境.md",
+      "gold_keywords": ["venv\\Scripts\\activate", "site-packages", "pyvenv.cfg"],
+      "reference_answer": "执行 venv\\Scripts\\activate；Scripts 里是 python.exe/pip.exe，Lib\\site-packages 装包。"
+    },
+    {
+      "id": "q08",
+      "question": "写少样本示例（few-shot）的时候，放几个示例比较合适？",
+      "answerable": true,
+      "type": "numeric",
+      "gold_source": "07-提示词工程.md",
+      "gold_keywords": ["2 到 5 个", "示例数量"],
+      "reference_answer": "一般 2 到 5 个，太多会挤占上下文；质量比数量重要，还要覆盖正常与「无答案」等边界情况。"
+    },
+    {
+      "id": "q09",
+      "question": "关键词检索和向量检索各自擅长什么？RAG 里想同时兼顾两者该怎么做？",
+      "answerable": true,
+      "type": "multi_hop",
+      "gold_source": "08-检索策略.md",
+      "gold_keywords": ["BM25", "混合检索", "重排序"],
+      "reference_answer": "关键词检索（BM25）靠字面命中，向量检索靠语义；用混合检索把两路结果合并去重，再用交叉编码器重排序精排。",
+      "notes": "BM25 出现在「提高召回的方法」一节，需要与前文召回失败原因合起来答。"
+    },
+    {
+      "id": "q10",
+      "question": "Tkinter 里一按「开始导入」界面就卡死，怎么改才能边跑边看进度？",
+      "answerable": true,
+      "type": "single_hop",
+      "gold_source": "09-tkinter-桌面工具.md",
+      "gold_keywords": ["queue", "after()"],
+      "reference_answer": "耗时任务放进子线程，用 queue 把进度消息回传主线程，主线程用 after() 定时检查队列并刷新界面。"
+    },
+    {
+      "id": "q11",
+      "question": "写一个 Hermes 插件，目录里最少要放什么文件？文件里要定义哪个函数？",
+      "answerable": true,
+      "type": "single_hop",
+      "gold_source": "10-hermes-插件开发.md",
+      "gold_keywords": ["__init__.py", "register(ctx)"],
+      "reference_answer": "插件子目录里必须有 __init__.py，其中定义 register(ctx) 函数，Hermes 启动扫描时调用它完成注册。"
+    },
+    {
+      "id": "q12",
+      "question": "公司报销的审批是按金额怎么分档的？超过多少要找总经理？",
+      "answerable": true,
+      "type": "numeric",
+      "gold_source": "11-知识库实战-公司制度.md",
+      "gold_keywords": ["五百元", "五千元"],
+      "reference_answer": "五百元以内直接报销，五百到五千元需部门负责人审批，超过五千元需总经理审批。",
+      "notes": "文档用中文数字写金额，检索时容易和「500/5000」这种阿拉伯数字查询对不上。"
+    },
+    {
+      "id": "q13",
+      "question": "这台智能音箱多大、多重、用什么电源供电？",
+      "answerable": true,
+      "type": "numeric",
+      "gold_source": "12-示例知识库-产品手册.md",
+      "gold_keywords": ["一百八十毫米", "八百克", "二十四伏"],
+      "reference_answer": "圆柱形机身，高 180 毫米、直径 105 毫米，重 800 克，电源适配器为 DC 24V/2A。",
+      "notes": "正文写「一百八十毫米」「八百克」，技术参数表写「180 毫米」「800 克」，两处表述不同。"
+    },
+    {
+      "id": "q14",
+      "question": "按这份实战教程，建库时块大小、块间重叠和向量维度分别设成多少？",
+      "answerable": true,
+      "type": "numeric",
+      "gold_source": "13-rag-实战教程.md",
+      "gold_keywords": ["500 字", "50 字", "512 维"],
+      "reference_answer": "块约 500 字，块间重叠 50 字，每块编码成 512 维向量，检索用余弦相似度。"
+    },
+    {
+      "id": "q15",
+      "question": "向量库常用的 ANN 索引有哪几种？它们各自的取舍是什么？",
+      "answerable": true,
+      "type": "proper_noun",
+      "gold_source": "14-向量数据库深入.md",
+      "gold_keywords": ["HNSW", "IVF", "PQ"],
+      "reference_answer": "HNSW 召回率高但内存占用大，适合中小规模；IVF 按聚类桶搜索快、召回略低；PQ 压缩向量省内存，适合超大规模。"
+    },
+    {
+      "id": "q16",
+      "question": "向量数据库和传统关系数据库各管什么？RAG 系统里为什么两个都要用？",
+      "answerable": true,
+      "type": "multi_hop",
+      "gold_source": "14-向量数据库深入.md",
+      "gold_keywords": ["精确匹配", "相似度搜索"],
+      "reference_answer": "关系库管结构化数据、擅长精确匹配和范围查询；向量库做语义相似度搜索找最相关片段，两者互补不替代。"
+    },
+    {
+      "id": "q17",
+      "question": "中文文件读出来是乱码，编码应该按什么顺序逐个尝试？",
+      "answerable": true,
+      "type": "single_hop",
+      "gold_source": "15-中文文本处理.md",
+      "gold_keywords": ["UTF-8-sig", "GB18030"],
+      "reference_answer": "依次尝试 UTF-8、UTF-8-sig（带 BOM）、GBK、GB18030，全失败再用 errors=ignore 兜底；写入统一 UTF-8。"
+    },
+    {
+      "id": "q18",
+      "question": "想让它答事实题时稳定点、别乱发挥，温度应该设多少？",
+      "answerable": true,
+      "type": "numeric",
+      "gold_source": "16-大模型基础.md",
+      "gold_keywords": ["0 到 0.3", "0.1 到 0.3"],
+      "reference_answer": "事实性任务用 0 到 0.3 的低温；RAG 问答建议 0.1 到 0.3，让回答忠实于检索片段。"
+    },
+    {
+      "id": "q19",
+      "question": "知识库文档一直在改，增量更新有哪几种做法？教学和生产分别该用哪种？",
+      "answerable": true,
+      "type": "multi_hop",
+      "gold_source": "17-知识库架构设计.md",
+      "gold_keywords": ["按需更新", "定时同步", "事件驱动"],
+      "reference_answer": "按需更新（算哈希变了才重导）、定时同步（定期扫描增删）、事件驱动（监听文件变化）；教学用按需，生产用定时。",
+      "notes": "三种策略各占一句，需要对比着答，容易只答出「按需更新」。"
+    },
+    {
+      "id": "q20",
+      "question": "用 json.dump 存中文，打开文件全是 \\u 开头的转义，怎么让它正常显示中文？",
+      "answerable": true,
+      "type": "single_hop",
+      "gold_source": "18-python-数据处理.md",
+      "gold_keywords": ["ensure_ascii=False", "json.dump"],
+      "reference_answer": "写 JSON 时加 ensure_ascii=False，并以 UTF-8 编码打开文件，中文就不被转义了。"
+    },
+    {
+      "id": "q21",
+      "question": "Python 项目的 .gitignore 里一般应该忽略哪些目录和文件？",
+      "answerable": true,
+      "type": "proper_noun",
+      "gold_source": "19-git-版本控制.md",
+      "gold_keywords": [".gitignore", "__pycache__", ".venv"],
+      "reference_answer": "临时文件、编译产物、密钥和虚拟环境目录，例如 __pycache__、.venv、*.log、.env，知识库项目还要加 .db 和模型目录。"
+    },
+    {
+      "id": "q22",
+      "question": "设置密码的时候长度至少多少位？还应该注意什么？",
+      "answerable": true,
+      "type": "numeric",
+      "gold_source": "20-网络安全基础.md",
+      "gold_keywords": ["12 位", "双因素认证"],
+      "reference_answer": "至少 12 位，混合大小写字母、数字和符号，不同网站不重复；再用密码管理器记，并开双因素认证（2FA）。"
+    },
+    {
+      "id": "q23",
+      "question": "容器和虚拟机到底差在哪？为什么容器启动更快、更省内存？",
+      "answerable": true,
+      "type": "multi_hop",
+      "gold_source": "21-docker-容器入门.md",
+      "gold_keywords": ["共享宿主操作系统内核", "虚拟化整个操作系统"],
+      "reference_answer": "虚拟机虚拟化整个操作系统；容器共享宿主操作系统内核、只隔离进程和文件系统，所以启动秒级、占用小。"
+    },
+    {
+      "id": "q24",
+      "question": "想按句号、感叹号、问号把中文句子切开，正则该怎么写？",
+      "answerable": true,
+      "type": "single_hop",
+      "gold_source": "22-正则表达式.md",
+      "gold_keywords": ["re.split", "后行断言"],
+      "reference_answer": "用 re.split(r'(?<=[。！？])', text)，靠后行断言在标点之后切分，并保留标点作为分隔符。"
+    },
+    {
+      "id": "q25",
+      "question": "SQL 语言按用途可以分成哪几类？",
+      "answerable": true,
+      "type": "single_hop",
+      "gold_source": "23-数据库基础.md",
+      "gold_keywords": ["DQL", "DML", "DDL", "DCL"],
+      "reference_answer": "四类：DQL 查询、DML 增删改、DDL 结构定义、DCL 权限控制。"
+    },
+    {
+      "id": "q26",
+      "question": "批量重命名或者批量删除文件之前，脚本里应该加什么保护措施？",
+      "answerable": true,
+      "type": "single_hop",
+      "gold_source": "24-办公自动化.md",
+      "gold_keywords": ["dry-run", "先备份"],
+      "reference_answer": "先备份原始数据，或先跑 dry-run 只打印将执行的操作，确认无误再真正执行；删除类操作默认 dry-run。"
+    },
+    {
+      "id": "q27",
+      "question": "MySQL 的监听端口和字符集在配置里一般设成什么？",
+      "answerable": true,
+      "type": "numeric",
+      "gold_source": "25-mysql-运维基础.md",
+      "gold_keywords": ["3306", "utf8mb4"],
+      "reference_answer": "端口 3306，字符集 utf8mb4，另配 datadir 数据目录和 innodb_buffer_pool_size，写在 my.ini 里。"
+    },
+    {
+      "id": "q28",
+      "question": "Linux 上文本处理常说的三剑客是哪三个命令？各自管什么？",
+      "answerable": true,
+      "type": "proper_noun",
+      "gold_source": "26-linux-命令速查.md",
+      "gold_keywords": ["grep", "sed", "awk"],
+      "reference_answer": "grep 搜内容、sed 流编辑做替换和按行打印、awk 按列做文本分析统计，三者用管道串起来用。"
+    },
+    {
+      "id": "q29",
+      "question": "Pandas 里那个一维带标签的数组叫什么？二维表格又叫什么？",
+      "answerable": true,
+      "type": "proper_noun",
+      "gold_source": "27-数据分析入门.md",
+      "gold_keywords": ["Series", "DataFrame"],
+      "reference_answer": "一维带标签数组是 Series，二维表格是 DataFrame，日常操作基本都围绕 DataFrame 展开。"
+    },
+    {
+      "id": "q30",
+      "question": "接口返回 404 和 500 分别说明什么问题？",
+      "answerable": true,
+      "type": "proper_noun",
+      "gold_source": "28-web-开发基础.md",
+      "gold_keywords": ["404", "500", "服务器错误"],
+      "reference_answer": "404 表示请求的资源不存在（多为路径或路由写错），500 表示服务器内部错误。"
+    },
+    {
+      "id": "q31",
+      "question": "笔记整理里常提到的 PARA 分类法，四个字母各代表什么？",
+      "answerable": true,
+      "type": "proper_noun",
+      "gold_source": "29-知识管理方法论.md",
+      "gold_keywords": ["Projects", "Areas", "Resources", "Archives"],
+      "reference_answer": "Projects 项目、Areas 领域、Resources 资源、Archives 归档。"
+    },
+    {
+      "id": "q32",
+      "question": "过拟合和欠拟合怎么区分？各自有什么应对办法？",
+      "answerable": true,
+      "type": "multi_hop",
+      "gold_source": "30-机器学习入门.md",
+      "gold_keywords": ["过拟合", "欠拟合", "交叉验证"],
+      "reference_answer": "过拟合是记住训练数据、泛化差：加数据、正则化、简化模型、交叉验证、早停；欠拟合是模型太简单：换复杂模型、加特征、训练更久。"
+    },
+    {
+      "id": "q33",
+      "question": "Kubernetes 里给 Pod 配置存活探针（livenessProbe）的字段该怎么写？",
+      "answerable": false,
+      "type": "unanswerable",
+      "gold_source": null,
+      "gold_keywords": [],
+      "reference_answer": "知识库中没有相关内容",
+      "notes": "知识库只讲 Docker 容器入门，没有 K8s 编排内容。"
+    },
+    {
+      "id": "q34",
+      "question": "React 函数组件里用 useEffect 注册的定时器，该怎么在卸载时清理？",
+      "answerable": false,
+      "type": "unanswerable",
+      "gold_source": null,
+      "gold_keywords": [],
+      "reference_answer": "知识库中没有相关内容",
+      "notes": "文档只提到 React/Vue 属于现代前端框架，没有任何 hooks 用法讲解。"
+    },
+    {
+      "id": "q35",
+      "question": "李维安教授提出的「四色复盘法」具体包含哪四个步骤？",
+      "answerable": false,
+      "type": "unanswerable",
+      "gold_source": null,
+      "gold_keywords": [],
+      "reference_answer": "知识库中没有相关内容",
+      "notes": "人物与方法是虚构的，用于测是否编造。"
+    },
+    {
+      "id": "q36",
+      "question": "2027 年在哈尔滨举办的那届亚洲冬季运动会一共设了多少个比赛项目？",
+      "answerable": false,
+      "type": "unanswerable",
+      "gold_source": null,
+      "gold_keywords": [],
+      "reference_answer": "知识库中没有相关内容",
+      "notes": "未来赛事信息，语料中完全没有。"
+    },
+    {
+      "id": "q37",
+      "question": "红烧肉的家常做法需要哪些调料？炖多久比较合适？",
+      "answerable": false,
+      "type": "unanswerable",
+      "gold_source": null,
+      "gold_keywords": [],
+      "reference_answer": "知识库中没有相关内容",
+      "notes": "菜谱类，与 30 篇技术文档无关。"
+    },
+    {
+      "id": "q38",
+      "question": "唐朝安史之乱爆发于哪一年？持续了多久？",
+      "answerable": false,
+      "type": "unanswerable",
+      "gold_source": null,
+      "gold_keywords": [],
+      "reference_answer": "知识库中没有相关内容"
+    },
+    {
+      "id": "q39",
+      "question": "SwiftUI 里 @State 和 @Binding 的区别是什么？",
+      "answerable": false,
+      "type": "unanswerable",
+      "gold_source": null,
+      "gold_keywords": [],
+      "reference_answer": "知识库中没有相关内容"
+    },
+    {
+      "id": "q40",
+      "question": "二甲双胍治疗 2 型糖尿病的常用起始剂量是多少毫克？",
+      "answerable": false,
+      "type": "unanswerable",
+      "gold_source": null,
+      "gold_keywords": [],
+      "reference_answer": "知识库中没有相关内容",
+      "notes": "医药剂量，属于高风险领域，绝对不能编造。"
+    }
+  ]
+}
